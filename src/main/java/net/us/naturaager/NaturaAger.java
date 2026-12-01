@@ -1,5 +1,8 @@
 package net.us.naturaager;
 
+import net.us.naturaager.block.NaturaAgerBlocks;
+import net.us.naturaager.item.NaturaAgerItems;
+import net.us.naturaager.tab.NaturaAgerCreativeModeTabs;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -19,5 +22,8 @@ public class NaturaAger {
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public NaturaAger(IEventBus modEventBus, ModContainer modContainer) {
+        NaturaAgerItems.ITEMS.register(modEventBus);
+        NaturaAgerBlocks.BLOCKS.register(modEventBus);
+        NaturaAgerCreativeModeTabs.TABS.register(modEventBus);
     }
 }
