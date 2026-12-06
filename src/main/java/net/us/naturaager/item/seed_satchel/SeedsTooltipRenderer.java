@@ -11,7 +11,7 @@ import java.util.List;
 //TODO: make it changable, idk, make upgrades and whatever
 public class SeedsTooltipRenderer implements ClientTooltipComponent {
 
-    private static final int COLUMNS = 4;
+    private static final int COLUMNS = 9;
     private static final int SLOT_SIZE = 22;
 
     private final List<ItemStack> items;

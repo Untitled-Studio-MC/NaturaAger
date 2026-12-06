@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.us.naturaager.block.NaturaAgerBlocks;
 import net.us.naturaager.item.NaturaAgerItems;
+import net.us.naturaager.item.seed_satchel.SeedSatchelItem;
 import net.us.naturaager.item.seed_satchel.SeedsTooltipRenderer.SeedsTooltipComponent;
 import net.us.naturaager.item.seed_satchel.SeedsTooltipRenderer;
 import net.us.naturaager.tab.NaturaAgerCreativeModeTabs;
@@ -50,22 +51,7 @@ public class NaturaAger {
             RenderTooltipEvent.GatherComponents event
     ) {
         if(event.getItemStack().is(NaturaAgerItems.SEED_SATCHEL_ITEM)){
-            List<ItemStack> items = new ArrayList<>();
-            CustomData data = event.getItemStack().get(DataComponents.CUSTOM_DATA);
-            CompoundTag tag = null;
-            if(data!=null){
-                tag = data.copyTag();
-            }
-            if(tag==null)tag = new CompoundTag();
-
-            for(String s :  tag.getAllKeys()){
-                Item i = BuiltInRegistries.ITEM.get(ResourceLocation.bySeparator(s, ':'));
-                ItemStack is = new ItemStack(i);
-                is.setCount(tag.getInt(s));
-                items.add(is);
-            }
-
-            event.getTooltipElements().add(Either.right(new SeedsTooltipComponent(items)));
+            event.getTooltipElements().add(Either.right(new SeedsTooltipComponent(SeedSatchelItem.deserialize(event.getItemStack()))));
         }
     }
     public class EventHandler {
