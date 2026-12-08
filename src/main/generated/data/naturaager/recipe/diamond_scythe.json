@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "c": {
+      "item": "minecraft:diamond"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "c  ",
+    " c ",
+    "s  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "naturaager:diamond_scythe"
+  }
+}

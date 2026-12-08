@@ -8,8 +8,8 @@ import net.us.naturaager.util.NaturaAgerTags;
 
 import java.util.concurrent.CompletableFuture;
 
-public class NaturaAgerItemTagProvider extends FabricTagProvider.BlockTagProvider {
-    public NaturaAgerItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+public class NaturaAgerBlockTagProvider extends FabricTagProvider.BlockTagProvider {
+    public NaturaAgerBlockTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
         super(output, registriesFuture);
     }
 

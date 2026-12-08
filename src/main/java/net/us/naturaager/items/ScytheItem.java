@@ -3,6 +3,8 @@ package net.us.naturaager.items;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.CropBlock;
+import net.minecraft.component.ComponentType;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -12,24 +14,21 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.event.GameEvent;
-import net.us.naturaager.NaturaAger;
 import net.us.naturaager.util.NaturaAgerTags;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-public class ScytheItem extends ToolItem {
+public class ScytheItem extends HoeItem {
     public int xRadius;
     public int zRadius;
 
-    public ScytheItem(ToolMaterial toolMaterial, Settings settings, int xRadius, int zRadius) {
+    public ScytheItem(ToolMaterial toolMaterial, Settings settings, int durability, int xRadius, int zRadius) {
         super(toolMaterial, settings);
+        settings.component(DataComponentTypes.DAMAGE, durability);
+        settings.component(DataComponentTypes.MAX_DAMAGE, durability);
         this.xRadius = xRadius;
         this.zRadius = zRadius;
     }
 
-    public void breakCropsNearby(World world, BlockPos pos, PlayerEntity player) {
+    public void breakCropsNearby(World world, BlockPos pos, PlayerEntity player, ItemStack stack) {
         if (!world.isClient) {
             for (int x = -xRadius; x <= xRadius; x++) {
                 for (int z = -zRadius; z <= zRadius; z++) {
@@ -46,12 +45,11 @@ public class ScytheItem extends ToolItem {
                             world.breakBlock(blockPos, true, player);
                         }
                     }
-
                 }
             }
+            stack.damage(1, player, EquipmentSlot.MAINHAND);
         }
     }
-
 
     @Override
     public ActionResult useOnBlock(ItemUsageContext context) {
@@ -71,6 +69,9 @@ public class ScytheItem extends ToolItem {
                         world.emitGameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Emitter.of(player, newState));
                     }
                 }
+            }
+            if (player != null) {
+                context.getStack().damage(1, player, LivingEntity.getSlotForHand(context.getHand()));
             }
         }
         return ActionResult.SUCCESS;

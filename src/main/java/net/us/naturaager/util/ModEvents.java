@@ -14,9 +14,8 @@ public class ModEvents {
         PlayerBlockBreakEvents.AFTER.register(((world, player, pos, state, blockEntity) -> {
             ItemStack itemStack = player.getMainHandStack();
 
-
             if (itemStack.getItem() instanceof ScytheItem scytheItem) {
-                scytheItem.breakCropsNearby(world, pos, player);
+                scytheItem.breakCropsNearby(world, pos, player, itemStack);
             }
         }));
     }
