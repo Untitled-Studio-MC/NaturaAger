@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "L": {
+      "item": "minecraft:lead"
+    },
+    "F": {
+      "item": "naturaager:fabric"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "pattern": [
+    "LF ",
+    "FCF",
+    " F "
+  ],
+  "result": {
+    "id": "naturaager:seed_satchel"
+  }
+}
